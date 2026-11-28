@@ -19,7 +19,7 @@ export function ResilientImage({
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F7F7F5] text-[#4A4A48] border border-[#E5E5E3] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#FAFAFA] text-[#4A4A48] border border-[#E5E5E5] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >

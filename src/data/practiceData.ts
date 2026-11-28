@@ -59,8 +59,7 @@ export interface ClientEndorsement {
   organization: string;
 }
 
-export const LOGO_ASSET_PATH =
-  '/assets/aistudio/Gemini_Generated_Image_c9b8aec9b8aec9b8_988c9db8.jpg';
+export const LOGO_ASSET_PATH = '/assets/aistudio/rar-logo-color.png';
 
 export const HERO_IMAGE_PATH =
   '/src/assets/images/hero_stidgard_university.png';
@@ -177,23 +176,8 @@ export const DISCIPLINES: DisciplineItem[] = [
     typologyPreset: 'Industrial & Infrastructure',
   },
   {
-    id: 'mep',
-    number: '03.',
-    title: 'MEP & Sustainable Building Systems',
-    summary:
-      'Mechanical, electrical, plumbing, and fire protection engineering tailored for tropical humidity control, GBI Gold energy benchmarks, and lifecycle maintainability.',
-    deliverables: [
-      'District & Chilled-Water HVAC Design',
-      'HV/LV Electrical & Solar PV Integration',
-      'Bomba Active & Passive Fire Systems',
-    ],
-    outcomeMetric: '28% lower annual cooling energy demand across GBI-rated portfolios',
-    span: 'standard',
-    typologyPreset: 'Institutional Building Project',
-  },
-  {
     id: 'delivery',
-    number: '04.',
+    number: '03.',
     title: 'Authority Submission & Contract Administration',
     summary:
       'Single-desk coordination across DBKL, MBPJ, Bomba, IWK, and utility providers—eliminating handoff friction between architectural intent, structural drawings, and site execution.',
@@ -218,10 +202,12 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'Luxury Residential',
 ];
 
+export const FEATURED_PROJECT_ID = 'murni-nursing-college';
+
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'stidgard-university',
-    title: 'STIDGARD UNIVERSITY',
+    title: 'STIDGARD University',
     category: 'Commercial & Mixed-Use',
     location: 'Kuala Lumpur',
     gfa: '48,500 m²',
@@ -231,7 +217,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'The Stidgard University High-Rise Campus is envisioned as a next-generation educational landmark that redefines the future of higher learning within an urban environment. Designed to maximize land efficiency while creating a dynamic academic ecosystem, the development integrates teaching, research, innovation, and student life within a vertical campus setting.',
     image: '/src/assets/images/project_stidgard_university.png',
     imageAlt:
-      'STIDGARD UNIVERSITY High-Rise Academic Campus Proposal',
+      'STIDGARD University High-Rise Academic Campus Proposal',
     client: 'Klang Valley Urban Holdings Bhd.',
     structuralSystem:
       'Core-wall lateral stability system with 11.4m column-free post-tensioned floor plates and overhead matte-black Warren steel skylight trusses.',
@@ -275,7 +261,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: 'kompleks-sekolah-tahfiz-anak-yatim-alkitab',
-    title: 'KOMPLEKS SEKOLAH TAHFIZ ANAK YATIM ALKITAB',
+    title: 'Kompleks Sekolah Anak Yatim Alkitab',
     category: 'Religious & Civic Architecture',
     location: '—',
     gfa: '—',
@@ -285,7 +271,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'A religious education complex dedicated to tahfiz learning and the care of orphaned children, delivered in 2019. The project provides a purpose-built environment for worship, religious instruction, and communal living within a single integrated campus.',
     image: '/src/assets/images/TRZ1-_100_TK_3D_01.png',
     imageAlt:
-      'KOMPLEKS SEKOLAH TAHFIZ ANAK YATIM ALKITAB 3D architectural render',
+      'Kompleks Sekolah Anak Yatim Alkitab 3D architectural render',
     gallery: [
       '/src/assets/images/TRZ1-_100_TK_3D_02.png',
       '/src/assets/images/TRZ1-_100_TK_3D_03.png',
@@ -696,7 +682,7 @@ export const INITIAL_TEAM_PROFILES: TeamMemberProfile[] = [
     code: 'BM-07',
     name: 'M. Nor Hidayat Bin Samsudin',
     role: 'Project Coordinator',
-    division: 'Administration',
+    division: 'Architecture Studio',
     portrait: '/src/assets/images/team_hidayat_portrait.png',
     credentials:
       'BSc. (Hons) Construction Management (UiTM); Dip. in Architecture (UTM); Cert. of Architectural Draughtsman (City Uni. Collage & Technology Malaysia)',

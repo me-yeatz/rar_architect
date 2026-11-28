@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
+  FEATURED_PROJECT_ID,
   PROJECT_CATEGORIES,
   PROJECTS,
   type ProjectCaseStudy,
@@ -20,15 +21,22 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeCategory);
 
-  const [leadProject, ...secondaryProjects] = filteredProjects;
+  const featuredProject =
+    activeCategory === 'All Works'
+      ? filteredProjects.find((project) => project.id === FEATURED_PROJECT_ID)
+      : undefined;
+  const leadProject = featuredProject ?? filteredProjects[0];
+  const secondaryProjects = filteredProjects.filter(
+    (project) => project.id !== leadProject?.id,
+  );
 
   return (
-    <section id="projects" className="bg-white py-16 lg:py-24 border-b border-[#E5E5E3]">
+    <section id="projects" className="bg-white py-16 lg:py-24 border-b border-[#E5E5E5]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Header + Interactive Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E5E5E3]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E5E5E5]">
           <div>
-            <p className="text-sm font-semibold text-[#A65604]">03. Selected Works</p>
+            <p className="eyebrow">05 / Selected Works</p>
             <h2
               className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F0F0F]"
               style={{ textWrap: 'balance' }}
@@ -40,7 +48,7 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
           <div
             role="tablist"
             aria-label="Filter projects by sector"
-            className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F7F7F5] border border-[#E5E5E3] rounded-sm"
+            className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FAFAFA] border border-[#E5E5E5] rounded-sm"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -53,7 +61,7 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                   onClick={() => setActiveCategory(category)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EB8B1D] ${
                     isActive
-                      ? 'bg-[#0F0F0F] text-white'
+                      ? 'bg-[#EB8B1D] text-[#1A1A1A]'
                       : 'text-[#4A4A48] hover:text-[#0F0F0F] hover:bg-white'
                   }`}
                 >
@@ -66,8 +74,8 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
 
         {/* Lead Case Study Feature Split */}
         {leadProject && (
-          <article className="mt-10 grid grid-cols-1 lg:grid-cols-12 border border-[#E5E5E3] rounded-sm overflow-hidden items-stretch bg-white hover:border-[#0F0F0F] transition-colors">
-            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto bg-[#F7F7F5] border-b lg:border-b-0 lg:border-r border-[#E5E5E3]">
+          <article className="mt-10 grid grid-cols-1 lg:grid-cols-12 border border-[#E5E5E5] rounded-sm overflow-hidden items-stretch bg-white hover:border-[#EB8B1D] transition-colors">
+            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-[#E5E5E5]">
               <ResilientImage
                 src={leadProject.image}
                 alt={leadProject.imageAlt}
@@ -84,8 +92,6 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{leadProject.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{leadProject.location}</span>
                 </div>
 
                 <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F0F0F]">
@@ -96,22 +102,22 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                   {leadProject.summary}
                 </p>
 
-                <div className="mt-6 pt-5 border-t border-[#E5E5E3] grid grid-cols-2 gap-4 text-xs tabular-nums">
+                <div className="mt-6 pt-5 border-t border-[#E5E5E5] grid grid-cols-2 gap-4 text-xs tabular-nums">
                   <div>
-                    <span className="text-[#666663] block">Gross Floor Area</span>
+                    <span className="text-[#666663] block">Project Locations</span>
                     <span className="font-display text-base font-bold text-[#0F0F0F]">
-                      {leadProject.gfa}
+                      {leadProject.location}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#666663] block">Completion</span>
+                    <span className="text-[#666663] block">Project Status</span>
                     <span className="font-display text-base font-bold text-[#0F0F0F]">
                       {leadProject.year}
                     </span>
                   </div>
                 </div>
 
-                <p className="mt-5 p-4 bg-[#F7F7F5] border border-[#E5E5E3] rounded-sm text-xs sm:text-sm font-semibold text-[#0F0F0F]">
+                <p className="mt-5 p-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-sm text-xs sm:text-sm font-semibold text-[#0F0F0F]">
                   <span className="text-[#A65604] block text-xs mb-0.5">
                     Verified Outcome
                   </span>
@@ -119,16 +125,17 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                 </p>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#E5E5E3] flex items-center justify-between gap-4">
+              <div className="mt-6 pt-5 border-t border-[#E5E5E5] flex items-center justify-between gap-4">
                 <span className="text-xs text-[#666663] truncate">
                   {leadProject.client}
                 </span>
                 <button
                   type="button"
                   onClick={() => onInspectProject(leadProject)}
+                  aria-label={`View ${leadProject.title} project details`}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#0F0F0F] bg-[#EB8B1D] hover:bg-[#D67A12] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  Inspect Dossier
+                  View
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -142,10 +149,10 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
             {secondaryProjects.map((project) => (
               <article
                 key={project.id}
-                className="group border border-[#E5E5E3] bg-white rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#0F0F0F] transition-colors"
+                className="group border border-[#E5E5E5] bg-white rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#EB8B1D] transition-colors"
               >
                 <div>
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F7F7F5] border-b border-[#E5E5E3]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAFAFA] border-b border-[#E5E5E5]">
                     <ResilientImage
                       src={project.image}
                       alt={project.imageAlt}
@@ -175,16 +182,17 @@ export function ProjectsSection({ onInspectProject }: ProjectsSectionProps) {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#E5E5E3] flex items-center justify-between gap-3">
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#E5E5E5] flex items-center justify-between gap-3">
                   <span className="text-xs text-[#666663] truncate">
                     {project.location}
                   </span>
                   <button
                     type="button"
                     onClick={() => onInspectProject(project)}
+                    aria-label={`View ${project.title} project details`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F0F0F] hover:text-[#A65604] whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Dossier
+                    View
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>

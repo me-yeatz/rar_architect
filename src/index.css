@@ -5,14 +5,16 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-rar-amber: #EB8B1D;
-  --color-rar-amber-hover: #D67A12;
-  --color-rar-amber-deep: #A65604;
-  --color-rar-ink: #0F0F0F;
-  --color-rar-charcoal: #4A4A48;
-  --color-rar-muted: #666663;
-  --color-rar-surface: #F7F7F5;
-  --color-rar-border: #E5E5E3;
+  /* Existing RAR theme — amber retained as the single accent. */
+  --color-rar-accent: #eb8b1d;
+  --color-rar-accent-hover: #d67a12;
+  --color-rar-accent-deep: #a65604;
+  --color-rar-accent-soft: #f5a33e;
+  --color-rar-ink: #1a1a1a;
+  --color-rar-charcoal: #4a4a48;
+  --color-rar-muted: #666666;
+  --color-rar-surface: #fafafa;
+  --color-rar-border: #e5e5e5;
 }
 
 @layer base {
@@ -22,12 +24,157 @@
     background-color: #ffffff;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 136px;
+    }
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-inline: 32px;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-rar-accent-deep);
+  }
+
+  .eyebrow-light {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-rar-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+    color: var(--color-rar-ink);
+  }
+
+  .display-title-lg {
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+  }
+
+  .display-title-md {
+    font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  }
+
+  .display-title-sm {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+  }
+
+  .accent-bar {
+    height: 3px;
+    width: 44px;
+    background: var(--color-rar-accent);
+    flex: none;
+  }
+
+  .panel {
+    background: #ffffff;
+    border: 1px solid var(--color-rar-border);
+  }
+
+  .panel-soft {
+    background: var(--color-rar-surface);
+    border: 1px solid var(--color-rar-border);
+  }
+
+  .panel-hover {
+    transition: border-color 160ms ease, box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  .panel-hover:hover {
+    border-color: var(--color-rar-accent);
+    box-shadow: 0 18px 40px -32px rgba(26, 26, 26, 0.65);
+  }
+
+  .badge-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: var(--color-rar-accent);
+    color: var(--color-rar-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-rar-border);
+    background: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--color-rar-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .index-link {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding: 11px 0;
+    border-top: 1px solid var(--color-rar-border);
+    color: var(--color-rar-ink);
+    transition: color 150ms ease, padding-left 150ms ease;
+  }
+
+  .index-link:hover {
+    color: var(--color-rar-accent-deep);
+    padding-left: 4px;
+  }
+
+  .focus-accent:focus-visible {
+    outline: 2px solid var(--color-rar-accent);
+    outline-offset: 3px;
   }
 }
 
@@ -35,7 +182,10 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

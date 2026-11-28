@@ -42,11 +42,11 @@ export function ProjectDossierModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-white border border-[#E5E5E3] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-3xl bg-white border border-[#E5E5E5] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E3] bg-white shrink-0">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E5] bg-white shrink-0">
           <div className="min-w-0">
             <p className="text-xs text-[#666663] truncate tabular-nums">
               {project.category} · {project.location} · {project.gfa} · {project.year}
@@ -62,7 +62,7 @@ export function ProjectDossierModal({
             type="button"
             onClick={onClose}
             aria-label="Close project dossier"
-            className="w-11 h-11 inline-flex items-center justify-center text-[#0F0F0F] border border-[#E5E5E3] hover:bg-[#F7F7F5] rounded-sm shrink-0 cursor-pointer"
+            className="w-11 h-11 inline-flex items-center justify-center text-[#0F0F0F] border border-[#E5E5E5] hover:bg-[#FAFAFA] rounded-sm shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -70,7 +70,7 @@ export function ProjectDossierModal({
 
         {/* Scrollable Technical Body */}
         <div className="overflow-y-auto p-6 space-y-6">
-          <div className="aspect-[16/9] w-full overflow-hidden border border-[#E5E5E3] bg-[#F7F7F5] rounded-sm">
+          <div className="aspect-[16/9] w-full overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] rounded-sm">
             <ResilientImage
               src={project.image}
               alt={project.imageAlt}
@@ -93,7 +93,7 @@ export function ProjectDossierModal({
                   {project.gallery.map((src, index) => (
                     <div
                       key={src}
-                      className="aspect-[4/3] w-full overflow-hidden border border-[#E5E5E3] bg-[#F7F7F5] rounded-sm"
+                      className="aspect-[4/3] w-full overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] rounded-sm"
                     >
                       <ResilientImage
                         src={src}
@@ -108,7 +108,7 @@ export function ProjectDossierModal({
             </div>
           )}
 
-          <div className="p-4 bg-[#F7F7F5] border border-[#E5E5E3] rounded-sm">
+          <div className="p-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-sm">
             <p className="text-xs font-semibold text-[#A65604]">Verified Project Outcome</p>
             <p className="mt-1 font-display text-lg font-bold text-[#0F0F0F]">
               {project.impactHeadline}
@@ -129,7 +129,7 @@ export function ProjectDossierModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-[#E5E5E3] bg-[#F7F7F5] flex flex-wrap items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-t border-[#E5E5E5] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-4 shrink-0">
           <span className="text-xs text-[#4A4A48]">Client: {project.client}</span>
           <button
             type="button"

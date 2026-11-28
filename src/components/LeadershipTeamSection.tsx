@@ -48,11 +48,11 @@ export function LeadershipTeamSection({
   return (
     <section
       id="leadership"
-      className="bg-[#F7F7F5] py-16 lg:py-24 border-b border-[#E5E5E3]"
+      className="bg-[#FAFAFA] py-16 lg:py-24 border-b border-[#E5E5E5]"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E5E5E3]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E5E5E5]">
           <div>
             <p className="text-sm font-semibold text-[#A65604]">
               04. Leadership &amp; Studio Team
@@ -77,11 +77,11 @@ export function LeadershipTeamSection({
             return (
               <article
                 key={director.id}
-                className="bg-white border border-[#E5E5E3] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+                className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
               >
                 {/* Portrait Column (4 cols) */}
                 <div
-                  className={`lg:col-span-4 bg-[#F7F7F5] min-h-[320px] lg:min-h-[400px] border-b lg:border-b-0 border-[#E5E5E3] ${
+                  className={`lg:col-span-4 bg-[#FAFAFA] min-h-[320px] lg:min-h-[400px] border-b lg:border-b-0 border-[#E5E5E5] ${
                     reverseDesktop
                       ? 'lg:order-2 lg:border-l'
                       : 'lg:order-1 lg:border-r'
@@ -95,7 +95,7 @@ export function LeadershipTeamSection({
                     className="w-full h-full object-cover object-top"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[#0F0F0F] text-white font-display text-3xl font-bold">
+                  <div className="w-full h-full flex items-center justify-center bg-[#FAFAFA] text-[#A65604] font-display text-3xl font-bold">
                     {director.name
                       .split(' ')
                       .map((part) => part[0])
@@ -113,7 +113,7 @@ export function LeadershipTeamSection({
                   }`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E3]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5]">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-[#666663] tabular-nums">
                         <span className="font-semibold text-[#A65604]">
                           {director.role}
@@ -135,7 +135,7 @@ export function LeadershipTeamSection({
                     </p>
 
                     {/* Structured Qualifications & Registration Grid */}
-                    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#E5E5E3] text-xs sm:text-sm">
+                    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#E5E5E5] text-xs sm:text-sm">
                       <div>
                         <h4 className="font-display text-xs font-bold text-[#0F0F0F] mb-2">
                           Professional Qualification
@@ -174,7 +174,7 @@ export function LeadershipTeamSection({
                     </div>
 
                     {/* Working Experience Strip */}
-                    <div className="mt-5 pt-5 border-t border-[#E5E5E3]">
+                    <div className="mt-5 pt-5 border-t border-[#E5E5E5]">
                       <h4 className="font-display text-xs font-bold text-[#0F0F0F] mb-3">
                         Working Experience
                       </h4>
@@ -182,7 +182,7 @@ export function LeadershipTeamSection({
                         {director.workingExperience.map((exp, stepIdx) => (
                           <div
                             key={`${exp.role}-${exp.organization}`}
-                            className="p-3 bg-[#F7F7F5] border border-[#E5E5E3] rounded-sm"
+                            className="p-3 bg-[#FAFAFA] border border-[#E5E5E5] rounded-sm"
                           >
                             <span className="font-mono text-[11px] font-semibold text-[#A65604] tabular-nums">
                               0{stepIdx + 1}
@@ -199,7 +199,7 @@ export function LeadershipTeamSection({
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#E5E5E3] flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-6 pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
                     <span className="text-xs text-[#666663]">
                       Key Stewardship: {director.signatureProjects[0]}
                     </span>
@@ -219,7 +219,7 @@ export function LeadershipTeamSection({
         </div>
 
         {/* Part B: Studio Team Profile Template (2-Column Architectural Ledger) */}
-        <div className="mt-14 pt-12 border-t border-[#E5E5E3]">
+        <div className="mt-14 pt-12 border-t border-[#E5E5E5]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <h3 className="font-display text-2xl font-bold tracking-tight text-[#0F0F0F]">
@@ -234,7 +234,7 @@ export function LeadershipTeamSection({
               <div
                 role="tablist"
                 aria-label="Filter team by division"
-                className="flex flex-wrap items-center gap-1 p-1 bg-white border border-[#E5E5E3] rounded-sm"
+                className="flex flex-wrap items-center gap-1 p-1 bg-white border border-[#E5E5E5] rounded-sm"
               >
                 {TEAM_DIVISIONS.map((division) => {
                   const isActive = activeDivision === division;
@@ -247,8 +247,8 @@ export function LeadershipTeamSection({
                       onClick={() => setActiveDivision(division)}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-[#0F0F0F] text-white'
-                          : 'text-[#4A4A48] hover:text-[#0F0F0F] hover:bg-[#F7F7F5]'
+                          ? 'bg-[#FAFAFA] text-[#A65604]'
+                          : 'text-[#4A4A48] hover:text-[#0F0F0F] hover:bg-[#FAFAFA]'
                       }`}
                     >
                       {division}
@@ -267,9 +267,9 @@ export function LeadershipTeamSection({
               return (
                 <article
                   key={member.id}
-                  className="group flex flex-col overflow-hidden rounded-sm border border-[#E5E5E3] bg-white transition-colors hover:border-[#0F0F0F]"
+                  className="group flex flex-col overflow-hidden rounded-sm border border-[#E5E5E5] bg-white transition-colors hover:border-[#EB8B1D]"
                 >
-                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden border-b border-[#E5E5E3] bg-[#F7F7F5]">
+                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden border-b border-[#E5E5E5] bg-[#FAFAFA]">
                     {member.portrait ? (
                       <ResilientImage
                         src={member.portrait}
@@ -278,7 +278,7 @@ export function LeadershipTeamSection({
                         className="h-full w-full object-cover object-top"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#0F0F0F] font-display text-4xl font-bold tracking-wide text-white">
+                      <div className="flex h-full w-full items-center justify-center bg-[#FAFAFA] font-display text-4xl font-bold tracking-wide text-[#A65604]">
                         {getInitials(member.name)}
                       </div>
                     )}
@@ -289,7 +289,7 @@ export function LeadershipTeamSection({
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#F7F7F5] px-2.5 py-1 text-[11px] font-semibold text-[#0F0F0F]">
+                      <span className="rounded-full bg-[#FAFAFA] px-2.5 py-1 text-[11px] font-semibold text-[#0F0F0F]">
                         {member.division}
                       </span>
                       {member.experience !== '—' && (
@@ -310,7 +310,7 @@ export function LeadershipTeamSection({
                     </p>
 
                     <div className="mt-auto pt-4">
-                      <div className="border-t border-[#E5E5E3] pt-4">
+                      <div className="border-t border-[#E5E5E5] pt-4">
                         <p className="text-sm leading-relaxed text-[#4A4A48]">
                           {member.specialization}
                         </p>
@@ -334,10 +334,10 @@ export function LeadershipTeamSection({
           onClick={() => setSelectedDirector(null)}
         >
           <div
-            className="w-full max-w-2xl bg-white border border-[#E5E5E3] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
+            className="w-full max-w-2xl bg-white border border-[#E5E5E5] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E3] shrink-0">
+            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E5] shrink-0">
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-[#A65604]">
                   {selectedDirector.role} · {selectedDirector.experienceYears}
@@ -353,7 +353,7 @@ export function LeadershipTeamSection({
                 type="button"
                 onClick={() => setSelectedDirector(null)}
                 aria-label="Close director dossier"
-                className="w-11 h-11 inline-flex items-center justify-center border border-[#E5E5E3] hover:bg-[#F7F7F5] rounded-sm text-[#0F0F0F] cursor-pointer shrink-0"
+                className="w-11 h-11 inline-flex items-center justify-center border border-[#E5E5E5] hover:bg-[#FAFAFA] rounded-sm text-[#0F0F0F] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -361,7 +361,7 @@ export function LeadershipTeamSection({
 
             <div className="overflow-y-auto p-6 space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                <div className="sm:col-span-5 aspect-[3/4] border border-[#E5E5E3] bg-[#F7F7F5] rounded-sm overflow-hidden">
+                <div className="sm:col-span-5 aspect-[3/4] border border-[#E5E5E5] bg-[#FAFAFA] rounded-sm overflow-hidden">
                   {selectedDirector.portrait ? (
                     <ResilientImage
                       src={selectedDirector.portrait}
@@ -370,7 +370,7 @@ export function LeadershipTeamSection({
                       className="w-full h-full object-cover object-top"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-[#0F0F0F] text-white font-display text-4xl font-bold">
+                    <div className="w-full h-full flex items-center justify-center bg-[#FAFAFA] text-[#A65604] font-display text-4xl font-bold">
                       {selectedDirector.name
                         .split(' ')
                         .map((part) => part[0])
@@ -390,7 +390,7 @@ export function LeadershipTeamSection({
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E5E5E3] space-y-3 text-xs text-[#4A4A48]">
+                  <div className="pt-3 border-t border-[#E5E5E5] space-y-3 text-xs text-[#4A4A48]">
                     <div>
                       <span className="font-semibold text-[#0F0F0F] block mb-1">
                         Professional Qualification
@@ -426,7 +426,7 @@ export function LeadershipTeamSection({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E5E3]">
+              <div className="pt-4 border-t border-[#E5E5E5]">
                 <h4 className="font-display text-sm font-bold text-[#0F0F0F] mb-3">
                   Working Experience
                 </h4>
@@ -434,7 +434,7 @@ export function LeadershipTeamSection({
                   {selectedDirector.workingExperience.map((exp, idx) => (
                     <div
                       key={`${exp.role}-${exp.organization}`}
-                      className="p-3.5 bg-[#F7F7F5] border border-[#E5E5E3] rounded-sm"
+                      className="p-3.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-sm"
                     >
                       <span className="font-mono text-[11px] font-medium text-[#A65604] tabular-nums">
                         {String(idx + 1).padStart(2, '0')}.
@@ -450,7 +450,7 @@ export function LeadershipTeamSection({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#E5E5E3]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#E5E5E5]">
                 <div>
                   <h4 className="font-display text-sm font-bold text-[#0F0F0F] mb-2.5">
                     Core Areas of Governance
@@ -482,7 +482,7 @@ export function LeadershipTeamSection({
                         className="text-sm text-[#4A4A48] flex items-start gap-2.5"
                       >
                         <span
-                          className="mt-2 w-1.5 h-1.5 bg-[#0F0F0F] shrink-0"
+                          className="mt-2 w-1.5 h-1.5 bg-[#EB8B1D] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{proj}</span>
@@ -493,7 +493,7 @@ export function LeadershipTeamSection({
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-[#E5E5E3] bg-[#F7F7F5] flex items-center justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-t border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between gap-4 shrink-0">
               <span className="text-xs text-[#666663]">
                 RAR Architect &amp; Engineer Sdn. Bhd.
               </span>

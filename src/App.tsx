@@ -7,7 +7,8 @@ import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CompanyBackgroundSection } from './components/CompanyBackgroundSection';
-import { CertificationsSection } from './components/CertificationsSection';
+import { BrandPositioningSection } from './components/BrandPositioningSection';
+import { BrandDiscoverySection } from './components/BrandDiscoverySection';
 import { DisciplinesSection } from './components/DisciplinesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { LeadershipTeamSection } from './components/LeadershipTeamSection';
@@ -24,8 +25,7 @@ export default function App() {
   );
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectTypologyAndConsult = (typology: string) => {
@@ -35,8 +35,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0F0F0F]">
-      <Navbar onConsultClick={() => scrollToSection('consultation')} />
+    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A]">
+      <Navbar />
 
       <main className="flex-1">
         <Hero
@@ -44,8 +44,9 @@ export default function App() {
           onProjectsClick={() => scrollToSection('projects')}
         />
         <CompanyBackgroundSection />
+        <BrandPositioningSection />
+        <BrandDiscoverySection />
         <DisciplinesSection />
-        <CertificationsSection />
         <ProjectsSection onInspectProject={setActiveProject} />
         <LeadershipTeamSection onConsultDirector={handleSelectTypologyAndConsult} />
         <PracticeMethodSection />

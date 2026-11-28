@@ -1,88 +1,74 @@
-import { CLIENT_ENDORSEMENT, PROCESS_STAGES } from '../data/practiceData';
+import { ArrowRight } from 'lucide-react';
+import { PROCESS_STAGES } from '../data/practiceData';
 
 export function PracticeMethodSection() {
   return (
-    <section
-      id="method"
-      className="bg-[#0F0F0F] text-white py-16 lg:py-24 border-b border-white/10"
-    >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/15">
+    <section id="method" className="bg-[#FAFAFA] border-b border-[#E5E5E5]">
+      <div className="page-shell py-16 lg:py-24">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E5E5E5]">
           <div>
-            <p className="text-sm font-semibold text-[#F5A33E]">05. The RAR Method</p>
-            <h2
-              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
-              style={{ textWrap: 'balance' }}
-            >
+            <p className="eyebrow">06 / The RAR Method</p>
+            <h2 className="display-title display-title-md mt-4 max-w-[23ch]">
               Four synchronized gates from feasibility to CCC handover.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-neutral-300 max-w-[46ch] leading-relaxed">
-            Parallel architectural and engineering sign-offs prevent redesign loops
-            between Planning Permission, Building Plan approval, and site construction.
+          <p className="text-sm sm:text-base leading-relaxed text-[#4A4A48] max-w-[44ch]">
+            Parallel architectural and engineering sign-offs prevent redesign
+            loops between planning approval, building plan clearance, and site
+            construction.
           </p>
         </div>
 
-        {/* 4-Column Connected Architectural Gate Track */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-white/15 rounded-sm overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/15">
-          {PROCESS_STAGES.map((stage) => (
-            <div
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#E5E5E5] bg-white">
+          {PROCESS_STAGES.map((stage, index) => (
+            <article
               key={stage.number}
-              className="p-6 sm:p-7 flex flex-col justify-between bg-[#151515]"
+              className={`p-6 sm:p-7 flex flex-col justify-between min-h-[280px] ${
+                index > 0 ? 'border-t md:border-t-0 md:border-l border-[#E5E5E5]' : ''
+              }`}
             >
               <div>
-                <div className="h-[2px] w-10 bg-[#EB8B1D] mb-5" aria-hidden="true" />
+                <div className="h-[3px] w-10 bg-[#EB8B1D] mb-6" aria-hidden="true" />
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-sm font-semibold text-[#F5A33E] tabular-nums">
+                  <span className="font-mono text-sm font-semibold text-[#A65604]">
                     {stage.number}
                   </span>
-                  <span className="text-xs font-medium text-neutral-400 tabular-nums">
-                    {stage.duration}
-                  </span>
+                  <span className="meta">{stage.duration}</span>
                 </div>
-
-                <h3 className="mt-4 font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-semibold mt-5 leading-snug">
                   {stage.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">
+                <p className="mt-3 text-sm leading-relaxed text-[#4A4A48]">
                   {stage.description}
                 </p>
               </div>
-
-              <p className="mt-6 pt-4 border-t border-white/15 text-xs font-medium text-white">
-                Output:{' '}
-                <span className="text-neutral-300">{stage.keyOutput}</span>
+              <p className="mt-6 pt-4 border-t border-[#E5E5E5] text-xs text-[#666666]">
+                Output
+                <span className="mt-1 block text-sm font-medium text-[#1A1A1A]">
+                  {stage.keyOutput}
+                </span>
               </p>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Client Endorsement Banner */}
-        <blockquote className="mt-10 bg-white text-[#0F0F0F] border border-[#E5E5E3] rounded-sm p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold text-[#A65604] mb-2">
-              Client Proof &amp; Delivery Track Record
-            </p>
-            <p className="font-display text-xl sm:text-2xl font-semibold text-[#0F0F0F] leading-snug">
-              “{CLIENT_ENDORSEMENT.quote}”
+        <div className="mt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-[3px] border-[#EB8B1D] bg-white px-6 sm:px-8 py-6">
+          <div>
+            <p className="eyebrow">Method in one line</p>
+            <p
+              className="mt-2 text-xl sm:text-2xl text-[#1A1A1A]"
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic' }}
+            >
+              “One team, one model, one line of accountability.”
             </p>
           </div>
-          <div className="lg:col-span-5 lg:border-l lg:border-[#E5E5E3] lg:pl-8 space-y-3">
-            <p className="text-sm leading-relaxed text-[#4A4A48]">
-              {CLIENT_ENDORSEMENT.beforeChangeOutcome}
-            </p>
-            <footer className="pt-3 border-t border-[#E5E5E3] flex flex-wrap items-center gap-2 text-xs text-[#666663]">
-              <span className="font-semibold text-[#0F0F0F]">
-                {CLIENT_ENDORSEMENT.author}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{CLIENT_ENDORSEMENT.role}</span>
-              <span aria-hidden="true">·</span>
-              <span>{CLIENT_ENDORSEMENT.organization}</span>
-            </footer>
-          </div>
-        </blockquote>
+          <a
+            href="#consultation"
+            className="inline-flex items-center gap-2 text-sm font-semibold hover:text-[#A65604] transition-colors focus-accent shrink-0"
+          >
+            Discuss your project <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

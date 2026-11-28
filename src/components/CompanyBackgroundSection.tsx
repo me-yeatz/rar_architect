@@ -1,114 +1,125 @@
+import { Building2, UsersRound } from 'lucide-react';
 import { COMPANY_PROFILE, LOGO_ASSET_PATH } from '../data/practiceData';
+import { ResilientImage } from './ResilientImage';
+
+const VALUES = [
+  {
+    icon: UsersRound,
+    title: 'Client first',
+    copy: 'We listen to stated and implied concerns, then protect those interests through every stage of delivery.',
+  },
+  {
+    icon: Building2,
+    title: 'Built for endurance',
+    copy: 'Enjoyable, productive, and enduring living and working environments are the goals of our efforts.',
+  },
+];
 
 export function CompanyBackgroundSection() {
   return (
-    <section
-      id="practice-heritage"
-      className="bg-white border-b border-[#E5E5E3]"
-    >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E5E5E3] rounded-sm overflow-hidden">
-          {/* Left Dark Identity Monolith */}
-          <div className="lg:col-span-5 bg-[#0F0F0F] text-white p-8 sm:p-10 flex flex-col justify-between gap-8">
-            <div className="bg-white rounded-sm p-6 sm:p-8 flex items-center justify-center">
-              <img
-                src={LOGO_ASSET_PATH}
-                alt="Official emblem of RAR Architect & Engineer Sdn. Bhd."
-                className="w-48 sm:w-56 h-auto object-contain"
-              />
-            </div>
+    <section id="who-we-are" className="bg-white border-b border-[#E5E5E5]">
+      <div className="page-shell py-16 lg:py-24">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E5E5E5]">
+          <div>
+            <p className="eyebrow">01 / Who We Are</p>
+            <h2 className="display-title display-title-md mt-4 max-w-[21ch]">
+              A practice shaped by clarity, discipline, and place.
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base leading-relaxed text-[#4A4A48] max-w-[44ch]">
+            RAR brings architecture and engineering into one studio — so design
+            intent, technical delivery, and client accountability stay aligned.
+          </p>
+        </div>
 
-            <div>
-              <p className="text-xs font-semibold text-[#F5A33E]">
-                Company Background
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 border border-[#E5E5E5]">
+          <div className="lg:col-span-5 relative min-h-[380px] lg:min-h-[500px] bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-[#E5E5E5] overflow-hidden">
+            <ResilientImage
+              src="/src/assets/images/the_firm_director_portrait.png"
+              alt="RAR studio leadership in a contemporary interior"
+              fallbackTitle="RAR Leadership"
+              className="w-full h-full object-cover object-top"
+            />
+            <span className="absolute top-0 left-0 h-3 w-28 bg-[#EB8B1D]" aria-hidden="true" />
+            <div className="absolute bottom-5 left-5 right-5 bg-white/95 px-5 py-4 border border-[#E5E5E5]">
+              <p className="eyebrow">Leadership / Studio</p>
+              <p className="mt-1.5 font-display text-base font-semibold">
+                Principal-led from first sketch to final handover.
               </p>
-              <h2
-                className="mt-2 font-display text-2xl font-bold tracking-tight text-white"
-                style={{ textWrap: 'balance' }}
-              >
-                Balancing quality architecture, economics, and enduring spaces.
-              </h2>
-              <p className="mt-3 text-sm leading-[1.7] text-neutral-300">
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-10">
+            <div>
+              <div className="flex items-center gap-5">
+                <div className="accent-bar" aria-hidden="true" />
+                <p className="eyebrow">About us</p>
+              </div>
+              <h3 className="display-title display-title-sm mt-5 max-w-[26ch]">
+                Local knowledge. Professional rigour. Enduring value.
+              </h3>
+              <p className="mt-5 text-sm sm:text-[15px] leading-[1.75] text-[#4A4A48] max-w-[66ch]">
                 {COMPANY_PROFILE.backgroundStatement}
               </p>
             </div>
-          </div>
 
-          {/* Right White Corporate Particulars Ledger */}
-          <div className="lg:col-span-7 bg-white flex flex-col justify-between">
-            <div className="px-6 sm:px-8 py-5 bg-[#F7F7F5] border-b border-[#E5E5E3] flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="font-display text-base font-bold text-[#0F0F0F]">
-                  Corporate Registration &amp; Particulars
-                </h3>
-                <p className="text-xs text-[#666663] mt-0.5">
-                  Official Statutory &amp; Practice Registry
-                </p>
-              </div>
-              <span className="font-mono text-xs font-semibold text-[#A65604] tabular-nums">
-                SSM {COMPANY_PROFILE.ssmNumber}
-              </span>
-            </div>
-
-            <dl className="grid grid-cols-1 sm:grid-cols-2 flex-1 text-sm">
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3] sm:border-r">
-                <dt className="text-xs text-[#666663]">Company Name</dt>
-                <dd className="mt-1 font-semibold text-[#0F0F0F]">
-                  {COMPANY_PROFILE.legalName}
-                </dd>
-              </div>
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3]">
-                <dt className="text-xs text-[#666663]">Date Incorporated</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F] tabular-nums">
-                  {COMPANY_PROFILE.dateIncorporated}
-                </dd>
-              </div>
-
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3] sm:border-r">
-                <dt className="text-xs text-[#666663]">Principal Business</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F]">
-                  {COMPANY_PROFILE.principalBusiness}
-                </dd>
-              </div>
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3]">
-                <dt className="text-xs text-[#666663]">Board Registrations</dt>
-                <dd className="mt-1 font-mono text-xs sm:text-sm font-semibold text-[#0F0F0F] tabular-nums">
-                  LAM {COMPANY_PROFILE.lamRegistration.replace('LAM ', '')} · BEM{' '}
-                  {COMPANY_PROFILE.bemRegistration}
-                </dd>
-              </div>
-
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3] sm:col-span-2">
-                <dt className="text-xs text-[#666663]">Directors</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F]">
-                  {COMPANY_PROFILE.directors.join(' · ')}
-                </dd>
-              </div>
-
-              <div className="px-6 sm:px-8 py-4 border-b border-[#E5E5E3] sm:col-span-2">
-                <dt className="text-xs text-[#666663]">Business Address</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F]">
-                  {COMPANY_PROFILE.address}
-                </dd>
-              </div>
-
-              <div className="px-6 sm:px-8 py-4 border-b sm:border-b-0 border-[#E5E5E3] sm:border-r">
-                <dt className="text-xs text-[#666663]">Telephone &amp; Fax</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F] tabular-nums">
-                  Tel: {COMPANY_PROFILE.telephone}
-                  <span className="block text-xs text-[#4A4A48] mt-0.5">
-                    Fax: {COMPANY_PROFILE.fax}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {VALUES.map(({ icon: Icon, title, copy }) => (
+                <article key={title} className="panel-soft p-6 panel-hover">
+                  <span className="badge-circle">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
                   </span>
-                </dd>
-              </div>
-              <div className="px-6 sm:px-8 py-4">
-                <dt className="text-xs text-[#666663]">Official Email</dt>
-                <dd className="mt-1 font-medium text-[#0F0F0F]">
-                  {COMPANY_PROFILE.email}
-                </dd>
-              </div>
-            </dl>
+                  <h4 className="mt-5 font-display text-base font-semibold">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#666666]">{copy}</p>
+                </article>
+              ))}
+            </div>
           </div>
+        </div>
+
+        <div className="mt-12">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
+            <div>
+              <p className="eyebrow">About us / Corporate particulars</p>
+              <h3 className="display-title display-title-sm mt-3">
+                The practice, at a glance.
+              </h3>
+            </div>
+            <div className="flex items-center gap-3">
+              <img
+                src={LOGO_ASSET_PATH}
+                alt=""
+                className="w-9 h-9 object-contain"
+              />
+              <span className="meta">SSM {COMPANY_PROFILE.ssmNumber}</span>
+            </div>
+          </div>
+
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-x border-t border-[#E5E5E5]">
+            {[
+              { label: 'Company', value: COMPANY_PROFILE.legalName },
+              { label: 'Incorporated', value: COMPANY_PROFILE.dateIncorporated },
+              { label: 'Principal Business', value: COMPANY_PROFILE.principalBusiness },
+              {
+                label: 'Registrations',
+                value: `LAM ${COMPANY_PROFILE.lamRegistration.replace('LAM ', '')} · BEM ${COMPANY_PROFILE.bemRegistration}`,
+              },
+              { label: 'Directors', value: COMPANY_PROFILE.directors.join(' · ') },
+              { label: 'Principal Office', value: COMPANY_PROFILE.address, wide: true },
+              { label: 'Telephone / Fax', value: `Tel: ${COMPANY_PROFILE.telephone}\nFax: ${COMPANY_PROFILE.fax}` },
+              { label: 'Official Email', value: COMPANY_PROFILE.email },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className={`p-5 sm:p-6 border-b border-[#E5E5E5] sm:border-r last:sm:border-r-0 ${item.wide ? 'lg:col-span-2' : ''}`}
+              >
+                <dt className="eyebrow">{item.label}</dt>
+                <dd className="mt-2 text-sm font-medium whitespace-pre-line leading-relaxed">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

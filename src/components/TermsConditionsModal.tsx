@@ -103,10 +103,10 @@ export function TermsConditionsModal({ open, onClose }: TermsConditionsModalProp
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-white border border-[#E5E5E3] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-3xl bg-white border border-[#E5E5E5] rounded-sm overflow-hidden my-auto max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E3] bg-white shrink-0">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#E5E5E5] bg-white shrink-0">
           <div className="min-w-0">
             <p className="text-xs text-[#666663] tabular-nums">
               RAR Architect &amp; Engineer Sdn. Bhd.
@@ -122,7 +122,7 @@ export function TermsConditionsModal({ open, onClose }: TermsConditionsModalProp
             type="button"
             onClick={onClose}
             aria-label="Close terms and conditions"
-            className="w-11 h-11 inline-flex items-center justify-center text-[#0F0F0F] border border-[#E5E5E3] hover:bg-[#F7F7F5] rounded-sm shrink-0 cursor-pointer"
+            className="w-11 h-11 inline-flex items-center justify-center text-[#0F0F0F] border border-[#E5E5E5] hover:bg-[#FAFAFA] rounded-sm shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -149,7 +149,7 @@ export function TermsConditionsModal({ open, onClose }: TermsConditionsModalProp
           ))}
         </div>
 
-        <div className="px-6 py-4 border-t border-[#E5E5E3] bg-[#F7F7F5] flex items-center justify-between gap-4 shrink-0">
+        <div className="px-6 py-4 border-t border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between gap-4 shrink-0">
           <span className="text-xs text-[#4A4A48]">
             © {new Date().getFullYear()} RAR Architect &amp; Engineer Sdn. Bhd.
           </span>
